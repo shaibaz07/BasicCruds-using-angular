@@ -1,0 +1,76 @@
+<h1 class="bg-dark text-white text-center p-2">Todo-Crud</h1>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-secondary text-white h4" >{{isInEditMode ? "Update Todo" : "Add Todo"}}</div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="">Todo Item</label>
+                        <input type="text" class="form-control" #todoItem>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Is Completed</label>
+                        <select class="form-control" #isCompleted>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                <button mat-raised-button class="w-100" color="primary" *ngIf="!isInEditMode; else updateButton" 
+                (click) ="onTodoAdd()"
+                
+                >Add Todo </button>
+
+                <ng-template #updateButton>
+                    <button  mat-raised-button class="w-100" color="primary"
+                    (click)="onTodoUpdate()"
+                    >Update Todo</button>
+                </ng-template>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6" >
+            <div class="card">
+                <div class="card-header bg-secondary text-white text-center h4">
+                    Todo List
+                </div>
+                <div class="card-body">
+                  
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between" *ngFor="let todo of todos">
+                           <div>
+                            <input
+                            [checked]="todo.isCompleted"
+                            type="checkbox"
+                            (click)="onToggle(todo)"
+                            >
+                             <strong>{{todo.todoItem}} <span class="badge" [ngClass]="{
+                                'badge-success' : todo.isCompleted,
+                                'badge-danger' : !todo.isCompleted
+                            }">{{todo.isCompleted ? 'completed' : "not completed" }}</span></strong>
+                           </div>
+
+                            <div>
+                               <button mat-mini-fab color="primary" class="mr-2"
+                               (click)="onTodoEdit(todo)"
+                               >
+                                       <mat-icon>edit</mat-icon>
+                               </button>
+
+                               <button mat-mini-fab color="warn"
+                               (click)="onRemoveTodo(todo.todoId)"
+                               >
+                                       <mat-icon>delete</mat-icon>
+                               </button>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<hr class="bg-danger">

@@ -1,0 +1,102 @@
+<h1 class="bg-dark text-white text-center p-2">Student-Crud</h1>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header h4 text-white bg-secondary">{{isInEditMode ? 'Update Student' : 'Add Student'}}
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="fname">First Name</label>
+                        <input type="text" class="form-control" #fname>
+                    </div>
+                    <div class="form-group">
+                        <label for="lname">Last Name</label>
+                        <input type="text" class="form-control" #lname>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact">Contact</label>
+                        <input type="text" class="form-control" #contact>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="text" class="form-control" #email>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="isActive">Is Active</label>
+                        <select class="form-control" #isActive>
+                            <option value="yes">Active</option>
+                            <option value="no">In Active</option>
+                        </select>
+                    </div>
+                    <button mat-raised-button class="w-100" color="primary"
+                     *ngIf="!isInEditMode; else updateButton"
+                     (click) ="onStudentAdd()"
+                     >Add Student</button>
+                     <ng-template #updateButton>
+                        <button mat-raised-button class="w-100" color="primary"
+                        (click)="onStudentUpdate()"
+                        >Update Student</button>
+                     </ng-template>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+
+            <div class="card">
+                <div class="card-header bg-secondary text-white text-center h4">Student Table</div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <th>sr.no</th>
+                                <th>Full Name</th>
+                                <th>Contact</th>
+                                <th>Email</th>
+                                <th>IsActive?</th>
+                                <th>Edit</th>
+                                <th>Remove</th>
+
+                            </thead>
+
+                            <tbody *ngFor="let stds of studentsArr, let i = index">
+                                <td>{{i+1}}</td>
+                                <td>{{stds.firstname}} {{stds.lastname}}</td>
+                                <td>{{stds.contact}}</td>
+                                <td>{{stds.email}}</td>
+                                <td>
+                                    <input type="checkbox" [checked]="stds.isActive"
+                                    (click)="onStudentToggle(stds)"
+                                    >
+                                    <span class="badge" [ngClass]="{
+                                        'badge-success' : stds.isActive,
+                                        'badge-danger' : !stds.isActive
+                                    }">{{stds.isActive ? 'Active' : 'InActive'}}</span>
+                                </td>
+                                <td><button mat-mini-fab color="primary" class="mr-2"
+                                    (click)="onStudentEdit(stds)"
+                                    >
+                                        <mat-icon>edit</mat-icon>
+                                    </button></td>
+                                <td>
+                                    <button mat-mini-fab color="warn" class="mr-2"
+                                    (click)="onStudentRemove(stds.id)"
+                                    >
+                                        <mat-icon>delete</mat-icon>
+                                    </button>
+                                </td>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<hr class="bg-danger">

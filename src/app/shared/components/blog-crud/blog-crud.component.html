@@ -1,0 +1,68 @@
+<h1 class="bg-info p-2 text-center text-white">Blog-Crud</h1>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 mb-5 offset-2">
+            <div class="card">
+                <div class="card-header h4 bg-dark text-white">{{isInEditMode ? "Update Blog" : "Add Blog"}}</div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" class="form-control" #title>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="author">Author Name</label>
+                        <input type="text" class="form-control" #author>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content">Content</label>
+                       <textarea class="form-control"  #content>
+                        
+                       </textarea>
+                    </div>
+
+                 <button mat-raised-button class="w-100" color="primary" 
+                 *ngIf="!isInEditMode; else updateBtn"
+                 (click) = "onBlogAdd()"
+                 >Add Blog</button>
+
+                 <ng-template #updateBtn>
+                    <button mat-raised-button class="w-100" color="primary"
+                    (click)="onBlogUpdate()"
+                    >Update Blog</button>
+                 </ng-template>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-4 mb-4" *ngFor="let blogs of blogsArr">
+            <div class="card h-100">
+                <div class="card-header bg-dark text-white h5 p-4">{{blogs.title}}</div>
+                <div class="card-body">
+                    <div>
+                        <h3>Author Name: <span class="text-info">{{blogs.author}}</span></h3>
+                        <p class="text-secondary">{{blogs.content}}</p>
+                    </div>
+
+                </div>
+                <div class="card-footer d-flex justify-content-between bg-secondary">
+                    <button mat-raised-button
+                    (click)="onBlogEdit(blogs)"
+                    >Edit</button>
+                    <button mat-raised-button 
+                    (click)="onBlogRemove(blogs.id)"
+                    >Delete</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
